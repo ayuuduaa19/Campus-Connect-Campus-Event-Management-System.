@@ -1,4 +1,3 @@
-
 package main.java.gui;
 
 import main.java.manager.AuthManager;
@@ -59,9 +58,9 @@ public class ChangePasswordDialog {
                 ButtonBar.ButtonData.OK_DONE);
 
         if (forced) {
+
             dialog.getDialogPane().getButtonTypes().add(changeButton);
 
-            // Prevent closing until the password is successfully changed.
             dialog.setOnCloseRequest(event -> {
                 if (!updated[0]) {
                     event.consume();
@@ -69,12 +68,14 @@ public class ChangePasswordDialog {
             });
 
         } else {
+
             dialog.getDialogPane().getButtonTypes().addAll(
                     changeButton,
                     ButtonType.CANCEL);
         }
 
         PasswordField currentPasswordField = new PasswordField();
+
         currentPasswordField.setPromptText(
                 forced ? "Enter temporary password" : "Enter current password");
 
@@ -89,23 +90,25 @@ public class ChangePasswordDialog {
         grid.setVgap(15);
         grid.setPadding(new Insets(20));
 
-        grid.add(new Label(forced
-                ? "Temporary Password:"
-                : "Current Password:"), 0, 0);
+        grid.add(RequiredFields.label(forced
+                ? "Temporary Password"
+                : "Current Password"), 0, 0);
 
         grid.add(currentPasswordField, 1, 0);
 
-        grid.add(new Label("New Password:"), 0, 1);
+        grid.add(RequiredFields.label("New Password"), 0, 1);
         grid.add(newPasswordField, 1, 1);
 
-        grid.add(new Label("Confirm Password:"), 0, 2);
+        grid.add(RequiredFields.label("Confirm Password"), 0, 2);
         grid.add(confirmPasswordField, 1, 2);
+
+        grid.add(RequiredFields.note(), 0, 3, 2, 1);
 
         dialog.getDialogPane().setContent(grid);
 
-        Button changeButtonNode = (Button) dialog.getDialogPane().lookupButton(changeButton);
+        Button changeButtonNode =
+                (Button) dialog.getDialogPane().lookupButton(changeButton);
 
-        // Replace JavaFX's default button handling with our own.
         changeButtonNode.setOnAction(event -> {
 
             String currentPassword = currentPasswordField.getText();
@@ -123,6 +126,7 @@ public class ChangePasswordDialog {
             }
 
             if (newPassword.length() < 8) {
+
                 showAlert(Alert.AlertType.WARNING,
                         "Weak Password",
                         "Your new password must contain at least 8 characters.");
@@ -130,6 +134,7 @@ public class ChangePasswordDialog {
             }
 
             if (!newPassword.equals(confirmPassword)) {
+
                 showAlert(Alert.AlertType.WARNING,
                         "Password Mismatch",
                         "The new passwords do not match.");
@@ -137,6 +142,7 @@ public class ChangePasswordDialog {
             }
 
             if (currentPassword.equals(newPassword)) {
+
                 showAlert(Alert.AlertType.WARNING,
                         "Same Password",
                         "Your new password must be different from your current password.");
@@ -144,6 +150,7 @@ public class ChangePasswordDialog {
             }
 
             try {
+
                 boolean result = authManager.changePassword(
                         user.getUserId(),
                         currentPassword,
@@ -159,11 +166,11 @@ public class ChangePasswordDialog {
                             "Success",
                             "Your password has been changed successfully.");
 
-                    // Set the result and explicitly close the dialog.
                     dialog.setResult(changeButton);
                     dialog.close();
 
                 } else {
+
                     showAlert(Alert.AlertType.ERROR,
                             "Password Change Failed",
                             "Current password is incorrect or the update failed.");

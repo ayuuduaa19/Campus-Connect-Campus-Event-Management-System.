@@ -386,16 +386,16 @@ public class StudentsView extends VBox {
                 form.setVgap(13);
                 form.setPadding(new Insets(20));
 
-                form.add(new Label("Student ID:"), 0, 0);
+                form.add(RequiredFields.label("Student ID"), 0, 0);
                 form.add(studentIdField, 1, 0);
                 form.add(statusLabel, 1, 1);
                 form.add(studentNameLabel, 1, 2);
                 form.add(studentEmailLabel, 1, 3);
-                form.add(new Label("Username:"), 0, 4);
+                form.add(RequiredFields.label("Username"), 0, 4);
                 form.add(usernameField, 1, 4);
-                form.add(new Label("Password:"), 0, 5);
+                form.add(RequiredFields.label("Password"), 0, 5);
                 form.add(passwordField, 1, 5);
-                form.add(new Label("Confirm Password:"), 0, 6);
+                form.add(RequiredFields.label("Confirm Password"), 0, 6);
                 form.add(confirmPasswordField, 1, 6);
 
                 Label note = new Label(
@@ -403,6 +403,7 @@ public class StudentsView extends VBox {
 
                 note.setWrapText(true);
                 form.add(note, 1, 7);
+                form.add(RequiredFields.note(), 0, 8, 2, 1);
 
                 dialog.getDialogPane().setContent(form);
                 dialog.getDialogPane().setPrefWidth(520);
@@ -515,12 +516,13 @@ public class StudentsView extends VBox {
                 form.setVgap(15);
                 form.setPadding(new Insets(20));
 
-                form.add(new Label("Student ID:"), 0, 0);
+                form.add(RequiredFields.label("Student ID"), 0, 0);
                 form.add(idField, 1, 0);
-                form.add(new Label("Student Name:"), 0, 1);
+                form.add(RequiredFields.label("Student Name"), 0, 1);
                 form.add(nameField, 1, 1);
-                form.add(new Label("Email:"), 0, 2);
+                form.add(RequiredFields.label("Email"), 0, 2);
                 form.add(emailField, 1, 2);
+                form.add(RequiredFields.note(), 0, 3, 2, 1);
 
                 dialog.getDialogPane().setContent(form);
 
@@ -634,11 +636,12 @@ public class StudentsView extends VBox {
                 form.add(new Label(
                                 String.valueOf(selectedStudent.getStudentId())), 1, 0);
 
-                form.add(new Label("Student Name:"), 0, 1);
+                form.add(RequiredFields.label("Student Name"), 0, 1);
                 form.add(nameField, 1, 1);
 
-                form.add(new Label("Email:"), 0, 2);
+                form.add(RequiredFields.label("Email"), 0, 2);
                 form.add(emailField, 1, 2);
+                form.add(RequiredFields.note(), 0, 3, 2, 1);
 
                 dialog.getDialogPane().setContent(form);
 

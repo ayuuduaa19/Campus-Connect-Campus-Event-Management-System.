@@ -260,21 +260,22 @@ public class EventsView extends VBox {
 
                 int row = 0;
 
-                form.addRow(row++, new Label("Event ID:"), idField);
-                form.addRow(row++, new Label("Event Name:"), nameField);
-                form.addRow(row++, new Label("Category:"), categoryField);
-                form.addRow(row++, new Label("Venue:"), venueField);
+                form.addRow(row++, (editing ? new Label("Event ID:") : RequiredFields.label("Event ID")), idField);
+                form.addRow(row++, RequiredFields.label("Event Name"), nameField);
+                form.addRow(row++, RequiredFields.label("Category"), categoryField);
+                form.addRow(row++, RequiredFields.label("Venue"), venueField);
                 form.addRow(row++, new Label("Description:"), descriptionField);
-                form.addRow(row++, new Label("Event Date:"), datePicker);
-                form.addRow(row++, new Label("Start Time:"), startField);
-                form.addRow(row++, new Label("End Time:"), endField);
-                form.addRow(row++, new Label("Registration Deadline:"), deadlinePicker);
-                form.addRow(row++, new Label("Capacity:"), capacityField);
+                form.addRow(row++, RequiredFields.label("Event Date"), datePicker);
+                form.addRow(row++, RequiredFields.label("Start Time"), startField);
+                form.addRow(row++, RequiredFields.label("End Time"), endField);
+                form.addRow(row++, RequiredFields.label("Registration Deadline"), deadlinePicker);
+                form.addRow(row++, RequiredFields.label("Capacity"), capacityField);
                 form.addRow(row++, new Label("Poster Path:"), posterField);
 
                 // Certificate checkbox in the event form
                 form.addRow(row, new Label("Certificates:"), certificateEnabledCheckBox);
 
+                form.add(RequiredFields.note(), 0, row + 1, 2, 1);
                 dialog.getDialogPane().setContent(form);
                 dialog.getDialogPane().setPrefWidth(650);
 

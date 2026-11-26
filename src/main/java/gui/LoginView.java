@@ -1,4 +1,3 @@
-
 package main.java.gui;
 
 import javafx.geometry.Insets;
@@ -65,18 +64,25 @@ public class LoginView extends VBox {
         Button loginButton = new Button("Login");
         loginButton.setMaxWidth(320);
         loginButton.setPrefHeight(40);
+
         loginButton.setStyle(
                 "-fx-background-color: #075B9B;" +
-                        "-fx-text-fill: white;" +
-                        "-fx-font-size: 15px;" +
-                        "-fx-background-radius: 6;");
+                "-fx-text-fill: white;" +
+                "-fx-font-size: 15px;" +
+                "-fx-background-radius: 6;");
 
         loginButton.setOnAction(e -> handleLogin());
         passwordField.setOnAction(e -> handleLogin());
 
         getChildren().addAll(
-                title, subtitle, loginHeading,
-                roleBox, usernameField, passwordField, loginButton);
+                title,
+                subtitle,
+                loginHeading,
+                RequiredFields.field("Account Type", roleBox),
+                RequiredFields.field("Username", usernameField),
+                RequiredFields.field("Password", passwordField),
+                RequiredFields.note(),
+                loginButton);
     }
 
     private void handleLogin() {
@@ -89,6 +95,7 @@ public class LoginView extends VBox {
             showAlert(Alert.AlertType.WARNING,
                     "Select Account Type",
                     "Please select Administrator or Student.");
+
             roleBox.requestFocus();
             return;
         }
@@ -127,7 +134,7 @@ public class LoginView extends VBox {
                 return;
             }
 
-            // A temporary password must be changed before dashboard access.
+            // Temporary passwords must be changed before dashboard access.
             if (user.isStudent() && user.isMustChangePassword()) {
 
                 boolean changed = new ChangePasswordDialog()
@@ -141,12 +148,14 @@ public class LoginView extends VBox {
             if (user.isAdmin()) {
 
                 primaryStage.setTitle("Campus Connect | Administrator");
+
                 primaryStage.setScene(
                         new Scene(new AdminDashboard(user), 1100, 700));
 
             } else if (user.isStudent()) {
 
                 primaryStage.setTitle("Campus Connect | Student");
+
                 primaryStage.setScene(
                         new Scene(new StudentDashboard(user), 1100, 700));
             }

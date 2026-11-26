@@ -8,6 +8,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -68,6 +70,7 @@ public class StudentDashboard extends BorderPane {
         private Label eventCountLabel;
 
         private List<Event> allEvents;
+        private Set<Integer> registeredEventIds = Set.of();
 
         private final String NAVY = "#142447";
         private final String ROYAL_BLUE = "#315FEA";
@@ -455,23 +458,25 @@ public class StudentDashboard extends BorderPane {
                 details.add(createDetailLabel(
                                 "Deadline: ", event.getRegistrationDeadline()), 0, 2, 2, 1);
 
-                Button registerButton = createButton("Register Now", "#16805D");
-                registerButton.setMaxWidth(Double.MAX_VALUE);
+                boolean alreadyRegistered = registeredEventIds.contains(event.getEventId());
+                boolean registrationOpen = event.isRegistrationOpen();
 
-                if (!event.isRegistrationOpen()) {
+                Button registerButton;
 
-                        registerButton.setText("Registration Closed");
+                if (alreadyRegistered) {
+                        registerButton = createButton("Already Registered", "#64748B");
                         registerButton.setDisable(true);
-
-                        registerButton.setStyle(
-                                        "-fx-background-color: #94A3B8;" +
-                                                        "-fx-text-fill: white;" +
-                                                        "-fx-font-weight: bold;" +
-                                                        "-fx-padding: 7 12;" +
-                                                        "-fx-background-radius: 8;");
+                        registerButton.setOpacity(1.0);
+                } else if (!registrationOpen) {
+                        registerButton = createButton("Registration Closed", "#94A3B8");
+                        registerButton.setDisable(true);
+                        registerButton.setOpacity(1.0);
+                } else {
+                        registerButton = createButton("Register Now", "#16805D");
+                        registerButton.setOnAction(e -> registerForEvent(event));
                 }
 
-                registerButton.setOnAction(e -> registerForEvent(event));
+                registerButton.setMaxWidth(Double.MAX_VALUE);
 
                 card.getChildren().addAll(
                                 poster, tags, name, description, details, registerButton);
@@ -997,7 +1002,15 @@ public class StudentDashboard extends BorderPane {
 
                 try {
 
-                        allEvents = eventDAO.getAllEvents();
+                        List<Event> events = eventDAO.getAllEvents();
+                        Set<Integer> registeredIds = registrationManager
+                                        .getRegistrationsByStudent(studentId)
+                                        .stream()
+                                        .map(registration -> registration.getEvent().getEventId())
+                                        .collect(Collectors.toSet());
+
+                        allEvents = events;
+                        registeredEventIds = registeredIds;
                         applyEventFilters();
 
                 } catch (IllegalStateException ex) {

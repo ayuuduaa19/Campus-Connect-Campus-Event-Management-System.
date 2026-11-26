@@ -319,12 +319,13 @@ public class RegistrationsView extends VBox {
 
                 VBox form = new VBox(
                                 15,
-                                new Label("Registration ID:"),
+                                RequiredFields.label("Registration ID"),
                                 registrationIdField,
-                                new Label("Student:"),
+                                RequiredFields.label("Student"),
                                 studentBox,
-                                new Label("Event:"),
-                                eventBox);
+                                RequiredFields.label("Event"),
+                                eventBox,
+                                RequiredFields.note());
 
                 form.setPadding(new Insets(20));
                 dialog.getDialogPane().setContent(form);
